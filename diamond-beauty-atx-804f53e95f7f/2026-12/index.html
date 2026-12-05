@@ -37,6 +37,9 @@
   .playbtn { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:84px; height:84px; border-radius:50%; border:0;
              background:rgba(242,184,75,.95); color:#1B1F24; font-size:34px; cursor:pointer; box-shadow:0 6px 24px rgba(0,0,0,.4); }
   .vload { position:absolute; left:0; right:0; bottom:14px; text-align:center; color:#fff; font-size:14px; text-shadow:0 1px 4px #000; }
+  .dlbtn { display:block; margin:10px 0 0; font:inherit; font-weight:600; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:9px 16px; cursor:pointer; }
+  .dlbtn:disabled { opacity:.6; cursor:default; }
+  .dlbtn:focus-visible { outline:2px solid var(--g); outline-offset:2px; }
   .slides { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
   .slides::-webkit-scrollbar { display:none; }
   .slides img { flex:0 0 100%; scroll-snap-align:start; }
@@ -178,11 +181,11 @@ x.m===cur?`<b style="background:#274C72;color:#fff;border-radius:999px;padding:5
 <main id="list"></main>
 <div class="lb" id="lb" role="dialog" aria-label="Скриншот"><img alt=""><button type="button">Закрыть ✕</button></div>
 <footer>
-  <span class="fs" style="opacity:.55">версия 02.12 02:12 UTC</span>
+  <span class="fs" style="opacity:.55">версия 05.12 14:42 UTC</span>
   <span class="fs" id="fs"></span>
   <button id="done" disabled>Готово — отправить решения</button>
 </footer>
-<script>window.REVIEW_NO_BANNER = true; window.REVIEW_CONFIG = {"url": "https://script.google.com/macros/s/AKfycbyUzqrtHF-O41OPEWDBCD0tivAHQx0eLGtKRWso9kH1TVCG4l80oTvKMBk2AfqdJi73_Q/exec?client=diamond-beauty-atx", "month": "2026-12"}; window.REVIEW_VERSION = "02.12 02:12 UTC";</script>
+<script>window.REVIEW_NO_BANNER = true; window.REVIEW_CONFIG = {"url": "https://script.google.com/macros/s/AKfycbyUzqrtHF-O41OPEWDBCD0tivAHQx0eLGtKRWso9kH1TVCG4l80oTvKMBk2AfqdJi73_Q/exec?client=diamond-beauty-atx", "month": "2026-12"}; window.REVIEW_VERSION = "05.12 14:42 UTC";</script>
 <script>
 // Own-site backend for the review page.
 // Gives the page the same small db/user interface it uses on Claude, backed by a Google Apps Script web app (apps_script/Code.gs):
@@ -310,12 +313,24 @@ function mediaHtml(it) {
   const v = it.files.find((f) => f.type === 'video');
   // iPhone/iPad Safari plays a file only if the server answers byte-range requests; this host doesn't, so the video is
   // downloaded on tap and played from a blob: URL (allowed by the page's policy) instead of streaming its URL.
-  if (v) return `<div class="media vid"><video playsinline preload="none" poster="${v.poster || ''}" data-src="${v.src}"></video>
-    <button class="playbtn" aria-label="Смотреть">▶</button><span class="vload"></span></div>`;
+  if (v) return `<div class="mwrap"><div class="media vid"><video playsinline preload="none" poster="${v.poster || ''}" data-src="${v.src}"></video>
+    <button class="playbtn" aria-label="Смотреть">▶</button><span class="vload" role="status" aria-live="polite"></span></div>
+    <button type="button" class="dlbtn" data-id="${esc(it.id)}">Скачать видео</button></div>`;
   const imgs = it.files.filter((f) => f.type === 'image');
   if (imgs.length === 1) return `<div class="media"><img src="${imgs[0].src}" loading="lazy" alt=""></div>`;
   return `<div class="media"><div class="slides">${imgs.map((f) => `<img src="${f.src}" loading="lazy" alt="">`).join('')}</div>
     <div class="nav"><button data-nav="-1" aria-label="Назад">‹</button><span>1 / ${imgs.length}</span><button data-nav="1" aria-label="Вперёд">›</button></div></div>`;
+}
+
+// TikTok and YouTube texts of a piece (engine/posting/tailor.py) — nothing at all for a piece without them
+function platformsHtml(it) {
+  const p = it.platforms;
+  if (!p || typeof p !== 'object') return '';
+  const tags = (x) => (x.hashtags && x.hashtags.length ? '\n\nХэштеги: ' + x.hashtags.join(' ') : '');
+  let h = '';
+  if (p.tiktok) h += `<details><summary>TikTok</summary><pre>${esc(String(p.tiktok.caption || '') + tags(p.tiktok))}</pre></details>`;
+  if (p.youtube) h += `<details><summary>YouTube</summary><pre>${esc('Заголовок: ' + String(p.youtube.title || '') + '\n\nОписание: ' + String(p.youtube.description || '') + tags(p.youtube))}</pre></details>`;
+  return h ? `<div class="anote">Тексты для TikTok и YouTube. Ваше решение по этой публикации относится и к ним.</div>${h}` : '';
 }
 
 function render() {
@@ -339,6 +354,7 @@ function render() {
         ${it.status_note ? `<div class="snote">${esc(it.status_note)}</div>` : ''}
         <div class="others"></div>
         ${it.caption ? `<details><summary>Текст публикации (caption)</summary><pre>${esc(it.caption)}</pre></details>` : ''}
+        ${platformsHtml(it)}
         ${it.notes ? `<details><summary>Как публиковать</summary><pre>${esc(it.notes)}</pre></details>` : ''}
         <div class="actions">${Object.keys(LABEL).map((d) => `<button data-d="${d}" class="${st === d ? 'on' : ''}" ${db ? '' : 'disabled'}>${LABEL[d]}</button>`).join('')}</div>
         ${roundsOf(r).length ? `<div class="hist"><b>Ваши прошлые комментарии — по ним сделана эта версия:</b>${roundsOf(r).map((x) => `<div class="round"><b>${esc(roundHead(x))}</b>${x.note ? `<div class="rtext">${esc(x.note)}</div>` : ''}${x.fixed ? `<div class="rfixed">Что исправили: ${esc(x.fixed)}</div>` : ''}<div class="rfiles" data-round="${Number(x.n)}"></div></div>`).join('')}</div>`
@@ -367,25 +383,59 @@ function render() {
 function wireVideo(card) {
   const box = $('.vid', card);
   if (!box) return;
-  const v = $('video', box), btn = $('.playbtn', box), lab = $('.vload', box);
+  const v = $('video', box), btn = $('.playbtn', box), lab = $('.vload', box), dl = $('.dlbtn', card);
+  let blob = null;   // the file is fetched once; play and download both use it
+  async function getBlob() {
+    if (!blob) {
+      const r = await fetch(v.dataset.src);
+      if (!r.ok) throw new Error(r.status);
+      blob = await r.blob();
+    }
+    return blob;
+  }
   btn.addEventListener('click', async () => {
     btn.disabled = true; lab.textContent = 'Загрузка видео…';
     try {
-      if (!v.src) {
-        const r = await fetch(v.dataset.src);
-        if (!r.ok) throw new Error(r.status);
-        v.src = URL.createObjectURL(await r.blob());
-      }
+      if (!v.src) v.src = URL.createObjectURL(await getBlob());
       v.controls = true; btn.remove(); lab.textContent = '';
       try { await v.play(); } catch (e) { /* iOS may need a second tap on the player's own ▶ */ }
     } catch (e) { lab.textContent = 'Не загрузилось — нажмите ещё раз'; btn.disabled = false; }
+  });
+  // Download: saves the same file the page plays, unchanged. It never starts playback and touches no decision or note.
+  if (dl) dl.addEventListener('click', async (ev) => {
+    ev.preventDefault(); ev.stopPropagation();
+    dl.disabled = true; lab.textContent = 'Загрузка видео…';
+    try {
+      const b = await getBlob();
+      const ext = (v.dataset.src.split(/[?#]/)[0].match(/\.([A-Za-z0-9]{1,5})$/) || [])[1] || (b.type.split('/')[1] || 'mp4').replace(/[^A-Za-z0-9]/g, '');
+      const name = `${seg(dl.dataset.id)}.${ext}`;
+      const file = new File([b], name, { type: b.type || 'video/mp4' });
+      let shared = false;
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); shared = true; }
+        catch (e) { if (e && e.name === 'AbortError') { lab.textContent = ''; dl.disabled = false; return; } }   // closed the sheet = no error
+      }
+      if (!shared) {
+        const u = URL.createObjectURL(file), a = document.createElement('a');
+        a.href = u; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 60000);
+      }
+      lab.textContent = '';
+    } catch (e) { lab.textContent = 'Не загрузилось — нажмите ещё раз'; }
+    dl.disabled = false;
   });
 }
 
 function wire(card, it) {
   wireVideo(card);
   wireAttach(card, it);
-  card.querySelectorAll('.actions button').forEach((b) => b.addEventListener('click', () => save(it.id, { decision: b.dataset.d }, card)));
+  card.querySelectorAll('.actions button').forEach((b) => b.addEventListener('click', () => {
+    const patch = { decision: b.dataset.d };
+    // the decision is tied to the TikTok / YouTube texts shown on this card (posting/tailor.py covered())
+    if (it.platforms_sha) patch.platforms_sha = it.platforms_sha; else if ((mine(it.id) || {}).platforms_sha) patch.platforms_sha = null;
+    save(it.id, patch, card);
+  }));
   const ta = $('textarea', card);
   let t = null;
   const sv = $('.saved', card), btn = $('.savebtn', card);
