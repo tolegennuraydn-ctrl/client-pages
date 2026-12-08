@@ -22,6 +22,52 @@
    "when_tz": "Austin"
   },
   {
+   "id": "DB-202612-02",
+   "audio_note": "🔊 Музыка и звук уже в видео",
+   "group": "Декабрь — контент-план",
+   "title": "First visit to our North Austin salon? Slide 6 is the rule to know",
+   "item": "2",
+   "when": "2026-12-02 12:00",
+   "segment": "first-time clients who want to book",
+   "files": [
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide1.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide2.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide3.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide4.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide5.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide6.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide7.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-02-slide8.jpg"
+    }
+   ],
+   "caption": "Everything you need before your first visit, in one post. Booking a manicure and pedicure together? Cuticle oil is our gift. Finding us the first time: we're inside an office plaza at 13284 Pond Springs Rd, so look for Suite 504. Questions first? Call us at (206) 257-8196.\n\nNew here? Start with a Signature Russian Manicure or a Signature Dry Pedicure. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#austinnails #northaustin #russianmanicureaustin #nailsalonaustin #atx\n",
+   "when_tz": "Austin",
+   "format": null
+  },
+  {
    "id": "DB-202612-03",
    "audio_note": "🔊 Музыка и звук уже в видео",
    "group": "Декабрь — контент-план",
@@ -120,6 +166,52 @@
    ],
    "caption": "Why does a Russian manicure take 1.5 to 2 hours? Because the aim is a precise, long-lasting result, not speed. It finishes with gentle exfoliation and a relaxing hand massage with doTERRA essential oils.\n\nBook: Signature Russian Manicure. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#russianmanicure #beforeandafter #austinnails #northaustin #atx",
    "when_tz": "Austin"
+  },
+  {
+   "id": "DB-202612-10",
+   "audio_note": "🔊 Музыка и звук уже в видео",
+   "group": "Декабрь — контент-план",
+   "title": "New here or birthday this month? Don't book in North Austin before slide 4",
+   "item": "10",
+   "when": "2026-12-11 12:00",
+   "segment": "new clients who want a good deal",
+   "files": [
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide1.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide2.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide3.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide4.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide5.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide6.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide7.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-10-slide8.jpg"
+    }
+   ],
+   "caption": "Save this for your first visit or your birthday month. Manicure and pedicure at the same time means two appointments, one with each technician. Booking is online: you pick the service, date and time yourself. Questions first? Call (206) 257-8196.\n\nBook: your first Signature Russian Manicure, or a manicure and a pedicure together. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#austinnails #northaustin #nailsalonnorthaustin #russianmanicureaustin #atx\n",
+   "when_tz": "Austin",
+   "format": null
   },
   {
    "id": "DB-202612-11",
