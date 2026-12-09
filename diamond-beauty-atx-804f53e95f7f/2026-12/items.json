@@ -76,6 +76,25 @@
    "when_tz": "Austin"
   },
   {
+   "id": "DB-202612-04",
+   "audio_note": "",
+   "group": "Декабрь — контент-план",
+   "title": "New Year nails, up close",
+   "item": "4",
+   "when": "2026-12-04 12:00",
+   "segment": "clients looking for a design to save",
+   "files": [
+    {
+     "type": "video",
+     "src": "media/DB-202612-04.mp4",
+     "poster": "media/DB-202612-04-poster.jpg"
+    }
+   ],
+   "caption": "One nail, every detail: hand-painted gold firework bursts with tiny dots and a touch of glitter on a sheer champagne nude. Save it for your New Year's appointment and show it to your nail tech. Nail art is an add-on (Advanced Nail Art, from $3 per nail) booked with a full manicure.\n\nBook: Signature Russian Manicure + Advanced Nail Art. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#newyearnails #nailart #fireworknails #austinnails #northaustin",
+   "when_tz": "Austin",
+   "format": "reel"
+  },
+  {
    "id": "DB-202612-05",
    "audio_note": "🔊 Музыка и звук уже в видео",
    "group": "Декабрь — контент-план",
@@ -198,6 +217,24 @@
    "caption": "Save this for your first visit or your birthday month. Manicure and pedicure at the same time means two appointments, one with each technician. Booking is online: you pick the service, date and time yourself. Questions first? Call (206) 257-8196.\n\nBook: your first Signature Russian Manicure, or a manicure and a pedicure together. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#austinnails #northaustin #nailsalonnorthaustin #russianmanicureaustin #atx\n",
    "when_tz": "Austin",
    "format": "carousel"
+  },
+  {
+   "id": "DB-202612-11",
+   "audio_note": "",
+   "group": "Декабрь — контент-план",
+   "title": "Same cat-eye, three magnets, three effects",
+   "item": "11",
+   "when": "2026-12-12 12:00",
+   "segment": "clients choosing a cat-eye effect",
+   "files": [
+    {
+     "type": "image",
+     "src": "media/DB-202612-11.jpg"
+    }
+   ],
+   "caption": "Same cat-eye, three effects: just change the magnet. A cylinder magnet gives a soft, even velvet glow; a rectangle magnet the classic diagonal cat-eye streak; a round magnet one curved highlight that looks three-dimensional. Which one would you try next? Glass Cat-Eye is a $20 add-on, booked with a full manicure.\n\nBook: Signature Russian Manicure + Glass Cat-Eye add-on. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#cateyenails #magneticnails #velvetnails #austinnails #northaustin",
+   "when_tz": "Austin",
+   "format": "image"
   },
   {
    "id": "DB-202612-13",
