@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Goldberry · Каталог украшений</title>
+<title>Goldberry · Каталоги новых украшений</title>
 <style>
   :root { --g:#274C72; --gd:#1D3550; --line:#DCE3D3; --bg:#F3F4F6; --ink:#1C1F1A; --mut:#5d6a55; }
   * { box-sizing:border-box; }
@@ -30,6 +30,12 @@
   .item .pics { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; } .item .pics img { width:72px; height:72px; object-fit:cover; border-radius:8px; border:1px solid var(--line); }
   .item .pics span { width:72px; height:72px; display:flex; align-items:center; justify-content:center; border-radius:8px; border:1px solid var(--line); font-size:12px; color:var(--mut); text-align:center; }
   .item .st.warn { color:#B5452F; } .del { font:inherit; font-size:13px; font-weight:700; border:1px solid #E3B9AE; background:#fff; color:#B5452F; border-radius:8px; padding:6px 12px; cursor:pointer; margin-top:8px; }
+  .drop { border:2px dashed #B5C7DB; border-radius:12px; padding:14px; background:#F1F5FA; }
+  .pick { display:inline-block; margin:0; background:#fff; color:var(--gd); border:1px solid #B5C7DB; }
+  .bar { height:10px; border-radius:6px; background:#EEF1EA; overflow:hidden; margin-top:10px; display:none; } .bar i { display:block; height:100%; width:0; background:var(--g); transition:width .2s; }
+  .opt { font-weight:400; color:var(--mut); }
+  .item .cover { width:72px; height:100px; object-fit:cover; border-radius:6px; border:1px solid var(--line); float:left; margin:0 12px 6px 0; }
+  .item:after { content:""; display:block; clear:both; }
   .ver { font-size:11px; color:var(--mut); text-align:right; margin-top:20px; }
 </style><script>
 window.REVIEW_CLIENT='goldberry';
@@ -69,47 +75,49 @@ window.REVIEW_CLIENT='goldberry';
 </script>
 </head>
 <body>
-<header><h1>Goldberry · Каталог украшений</h1>
+<header><h1>Goldberry · Каталоги новых украшений</h1>
 <p style="margin:8px 0 0"><a data-home href="../">← На главную</a></p>
-<p>Загрузите фото каждого украшения и укажите тип, цену и описание. Всё сохраняется в папку Goldberry на Google Диске, и мы берём эти данные для публикаций.</p></header>
+<p>Загрузите каталог новых украшений — PDF-файл или фото страниц. При желании добавьте комментарий и скриншоты. Всё сохраняется в папку Goldberry на Google Диске, и по этим материалам мы делаем публикации.</p></header>
 <main>
   <form class="card" id="f" autocomplete="off">
-    <h2>Новое украшение</h2>
-    <p class="hint">Одно украшение — одна отправка: до 7 фото или видео этого украшения (каждый файл до 30 МБ).</p>
-    <label>Фото и видео украшения (до 7)</label>
-    <input type="file" id="photos" accept="image/*,video/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
-    <label for="photos" class="btn" style="display:inline-block;margin:0;background:#F1F5FA;color:var(--gd);border:1px solid #B5C7DB">📷 Выбрать фото или видео</label>
-    <div class="thumbs" id="thumbs"></div><div class="files" id="fileinfo"></div>
-    <label for="type">Тип украшения</label>
-    <select id="type" required>
-      <option value="" disabled selected>Выберите тип</option>
-      <option>Кольцо</option><option>Серьги</option><option>Подвеска</option><option>Колье</option><option>Браслет</option>
-      <option>Цепь</option><option>Запонки</option><option>Драгоценный камень (без оправы)</option><option>Другое</option>
-    </select>
-    <label for="price">Цена, ₸</label>
-    <input type="text" id="price" inputmode="numeric" placeholder="например, 1 250 000" required>
-    <label for="desc">Описание</label>
-    <textarea id="desc" maxlength="3000" placeholder="Металл, проба, камни, караты, размер, артикул — всё, что важно знать об украшении" required></textarea>
-    <label class="same"><input type="checkbox" id="same"> На всех фото и видео — одно и то же украшение</label>
-    <div class="row" style="margin-top:16px"><button class="btn" type="submit">Сохранить украшение</button></div>
+    <h2>Новый каталог</h2>
+    <div class="drop">
+      <label for="cat" style="margin-top:0">Каталог — PDF или фото страниц</label>
+      <p class="hint">Можно выбрать один PDF любого размера (как обычный каталог с ценами и описаниями) или несколько фото страниц (каждое до 30 МБ).</p>
+      <input type="file" id="cat" accept=".pdf,application/pdf,image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+      <label for="cat" class="btn pick">📄 Выбрать каталог</label>
+      <div class="thumbs" id="catthumbs"></div><div class="files" id="catinfo"></div>
+    </div>
+    <label for="title">Название <span class="opt">(необязательно)</span></label>
+    <input type="text" id="title" maxlength="120" placeholder="например, Новые коллекции — декабрь">
+    <label for="comment">Комментарий <span class="opt">(необязательно)</span></label>
+    <textarea id="comment" maxlength="5000" placeholder="Что важно учесть: какие украшения показать, что уже продано, пожелания к публикациям…"></textarea>
+    <label>Скриншоты <span class="opt">(необязательно, до 20)</span></label>
+    <input type="file" id="shots" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+    <label for="shots" class="btn pick">🖼 Добавить скриншоты</label>
+    <div class="thumbs" id="shotthumbs"></div><div class="files" id="shotinfo"></div>
+    <div class="row" style="margin-top:18px"><button class="btn" type="submit">Отправить каталог</button></div>
+    <div class="bar" id="bar"><i></i></div>
     <div class="msg" aria-live="polite"></div>
+    <p class="hint" style="margin-top:8px">Большой каталог загружается несколько минут — не закрывайте страницу до надписи «Сохранено ✓».</p>
   </form>
-  <h3>Загруженные украшения</h3>
+  <h3>Загруженные каталоги</h3>
   <div id="list"><div class="item">Загружаю список…</div></div>
-  <div class="ver">Версия 21.11 16:49 UTC</div>
+  <div id="old"></div>
+  <div class="ver">Версия 10.12 01:52 UTC</div>
 </main>
 <script>
 window.CATALOG_CONFIG = {"url": "https://script.google.com/macros/s/AKfycbyUzqrtHF-O41OPEWDBCD0tivAHQx0eLGtKRWso9kH1TVCG4l80oTvKMBk2AfqdJi73_Q/exec?client=goldberry"};
 document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.search; });
 (() => {
-  const C = window.CATALOG_CONFIG, BUCKET = '0001-01', MAX = 7;
+  const C = window.CATALOG_CONFIG, BUCKET = '0001-01', MAXPAGES = 400, MAXSHOTS = 20, LONG = 2560, PAR = 3;
   const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   async function call(body) {
     let last;
-    for (let t = 0; t < 3; t++) {
+    for (let t = 0; t < 4; t++) {
       try { const r = await fetch(C.url, { method: 'POST', body: JSON.stringify({ ...body, t: window.REVIEW_TOKEN, month: BUCKET }) });
         const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); return j; }
-      catch (e) { last = e; await new Promise((ok) => setTimeout(ok, 800 * 2 ** t)); }
+      catch (e) { last = e; await new Promise((ok) => setTimeout(ok, 1000 * 2 ** t)); }
     }
     throw last;
   }
@@ -123,99 +131,181 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
     document.querySelector('header').after(bar);
     bar.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = bar.querySelector('input').value.trim(); if (!v) return; name = v; ls.set('review_name', v); bar.remove(); done(); });
   });
-  const photos = document.getElementById('photos');
-  photos.addEventListener('change', () => {
-    const fs = [...photos.files]; document.getElementById('thumbs').innerHTML = '';
-    fs.filter((f) => f.type.startsWith('image/')).forEach((f) => { const i = document.createElement('img'); i.src = URL.createObjectURL(f); i.alt = ''; document.getElementById('thumbs').appendChild(i); });
-    const big = fs.filter((f) => f.size > 30e6), vids = fs.filter((f) => f.type.startsWith('video/'));
-    document.getElementById('fileinfo').className = 'files' + (fs.length > MAX || big.length ? ' err' : '');
-    document.getElementById('fileinfo').textContent = !fs.length ? '' : fs.length > MAX ? `Выбрано ${fs.length} — можно не больше ${MAX}. Выберите заново` :
-      `Выбрано: ${fs.length} из ${MAX}` + (vids.length ? ` (видео: ${vids.map((f) => f.name).join(', ')})` : '') + (big.length ? ` · слишком большие (больше 30 МБ): ${big.map((f) => f.name).join(', ')}` : '');
-  });
-  async function thumb(f) {   // small picture made on the device (photo, or a frame of the video) — kept with the record
-    const W = 96, draw = (src, w, h) => { const c = document.createElement('canvas'), k = Math.min(1, W / Math.max(w, h));
-      c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.5); };
-    try {
-      if (f.type.startsWith('image/')) { const b = await createImageBitmap(f); return draw(b, b.width, b.height); }
-      if (f.type.startsWith('video/')) return await new Promise((ok) => { const v = document.createElement('video'), u = URL.createObjectURL(f);
-        v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u; const done = (x) => { URL.revokeObjectURL(u); ok(x); };
-        v.onloadeddata = () => { v.currentTime = Math.min(0.5, (v.duration || 1) / 2); };
-        v.onseeked = () => { try { done(draw(v, v.videoWidth, v.videoHeight)); } catch (e) { done(''); } };
-        v.onerror = () => done(''); setTimeout(() => done(''), 8000); });
-    } catch (e) { /* a format this browser cannot draw (e.g. HEIC on a computer): no picture, the file itself is saved */ }
-    return '';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const isPdf = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
+  const mb = (n) => (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + ' МБ';
+  const pages = (n) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'страница' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'страницы' : 'страниц');
+
+  // pdf.js (Apache-2.0) reads the PDF on her device: every page becomes a sharp picture and its text is kept word for word
+  let pdfLib = null;
+  function loadPdfLib() {
+    if (pdfLib) return pdfLib;
+    pdfLib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pdf.min.js?v=3.11.174';
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js?v=3.11.174'; ok(window.pdfjsLib); };
+      s.onerror = () => { pdfLib = null; no(new Error('pdf.js')); }; document.head.appendChild(s); });
+    return pdfLib;
   }
+  async function openPdf(f) { const lib = await loadPdfLib(); return lib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise; }
+  const toJpeg = (canvas, qual) => new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error('jpeg'))), 'image/jpeg', qual));
+  async function renderPage(doc, n) {
+    const page = await doc.getPage(n), v1 = page.getViewport({ scale: 1 }), k = LONG / Math.max(v1.width, v1.height);
+    const vp = page.getViewport({ scale: k }), c = document.createElement('canvas');
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    const blob = await toJpeg(c, 0.9), w = c.width, h = c.height;
+    const tc = await page.getTextContent(); let lines = [], cur = '', y = null;
+    for (const it of tc.items) {
+      if (y !== null && Math.abs(it.transform[5] - y) > 2) { lines.push(cur); cur = ''; }
+      cur += (cur && it.str && !/\s$/.test(cur) && !/^\s/.test(it.str) ? ' ' : '') + it.str; y = it.transform[5];
+      if (it.hasEOL) { lines.push(cur); cur = ''; y = null; }
+    }
+    lines.push(cur);
+    const small = document.createElement('canvas'), s = 140 / Math.max(w, h); small.width = Math.round(w * s); small.height = Math.round(h * s);
+    small.getContext('2d').drawImage(c, 0, 0, small.width, small.height);
+    c.width = c.height = 0; page.cleanup();
+    return { blob, w, h, text: lines.map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n'), thumb: small.toDataURL('image/jpeg', 0.6) };
+  }
+  async function smallPic(f, W) {
+    try { const b = await createImageBitmap(f), c = document.createElement('canvas'), k = Math.min(1, W / Math.max(b.width, b.height));
+      c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.6); }
+    catch (e) { return ''; }   // a format this browser cannot draw (e.g. HEIC on a computer): the file itself is still saved
+  }
+
+  // what she picked
+  let chosen = { files: [], total: 0, err: '' };
+  $('cat').addEventListener('change', async () => {
+    const fs = [...$('cat').files]; $('catthumbs').innerHTML = ''; chosen = { files: fs, total: 0, err: '' };
+    const info = $('catinfo'); info.className = 'files'; if (!fs.length) { info.textContent = ''; return; }
+    const pdfs = fs.filter(isPdf), imgs = fs.filter((f) => !isPdf(f));
+    if (imgs.some((f) => !/^image\//.test(f.type || ''))) chosen.err = 'Подходят только PDF и фото';
+    else if (imgs.some((f) => f.size > 30e6)) chosen.err = 'Фото больше 30 МБ: ' + imgs.filter((f) => f.size > 30e6).map((f) => f.name).join(', ');
+    info.textContent = 'Читаю каталог…';
+    let parts = [];
+    try {
+      for (const f of pdfs) { const d = await openPdf(f); chosen.total += d.numPages;
+        parts.push(`PDF «${f.name}» — ${pages(d.numPages)}, ${mb(f.size)}`);
+        const p1 = await renderPage(d, 1); const i = document.createElement('img'); i.src = p1.thumb; i.alt = ''; $('catthumbs').appendChild(i); d.destroy(); }
+    } catch (e) { chosen.err = 'Этот PDF не открывается — проверьте файл или загрузите фото страниц'; }
+    chosen.total += imgs.length; if (imgs.length) parts.push(`фото страниц: ${imgs.length}`);
+    for (const f of imgs.slice(0, 12)) { const u = await smallPic(f, 140); if (u) { const i = document.createElement('img'); i.src = u; i.alt = ''; $('catthumbs').appendChild(i); } }
+    if (!chosen.err && chosen.total > MAXPAGES) chosen.err = `Слишком много страниц (${chosen.total}) — можно до ${MAXPAGES}. Разделите каталог на части`;
+    info.className = 'files' + (chosen.err ? ' err' : ''); info.textContent = chosen.err || ('Выбрано: ' + parts.join(' · ') + ` · всего ${pages(chosen.total)}`);
+    if (!$('title').value && fs.length === 1) $('title').value = fs[0].name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 120);
+  });
+  $('shots').addEventListener('change', async () => {
+    const fs = [...$('shots').files]; $('shotthumbs').innerHTML = '';
+    const bad = fs.length > MAXSHOTS ? `Выбрано ${fs.length} — можно не больше ${MAXSHOTS}` : fs.some((f) => f.size > 30e6) ? 'Скриншот больше 30 МБ' : '';
+    $('shotinfo').className = 'files' + (bad ? ' err' : ''); $('shotinfo').textContent = !fs.length ? '' : bad || `Скриншотов: ${fs.length}`;
+    for (const f of fs.slice(0, MAXSHOTS)) { const u = await smallPic(f, 140); if (u) { const i = document.createElement('img'); i.src = u; i.alt = ''; $('shotthumbs').appendChild(i); } }
+  });
+
   let busy = false;
   window.addEventListener('beforeunload', (e) => { if (busy) { e.preventDefault(); e.returnValue = ''; } });   // closing the page mid-upload
   const b64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
-  const slug = { 'Кольцо': 'ring', 'Серьги': 'earrings', 'Подвеска': 'pendant', 'Колье': 'necklace', 'Браслет': 'bracelet', 'Цепь': 'chain', 'Запонки': 'cufflinks', 'Драгоценный камень (без оправы)': 'gemstone', 'Другое': 'other' };
-  document.getElementById('f').addEventListener('submit', async (e) => {
+  const setBar = (x) => { $('bar').style.display = 'block'; $('bar').firstChild.style.width = Math.round(x * 100) + '%'; };
+
+  $('f').addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = e.target, msg = form.querySelector('.msg'), btn = form.querySelector('button[type=submit]');
-    const files = [...photos.files], type = document.getElementById('type').value, price = document.getElementById('price').value.trim(), desc = document.getElementById('desc').value.trim();
-    if (!files.length) { msg.className = 'msg err'; msg.textContent = 'Добавьте хотя бы одно фото или видео'; return; }
-    if (files.length > MAX) { msg.className = 'msg err'; msg.textContent = `Можно не больше ${MAX} файлов на одно украшение`; return; }
-    if (files.some((f) => !/^(image|video)\//.test(f.type || 'image/'))) { msg.className = 'msg err'; msg.textContent = 'Подходят только фото и видео'; return; }
-    if (!document.getElementById('same').checked) { msg.className = 'msg err'; msg.textContent = 'Отметьте, что на всех файлах одно и то же украшение. Разные украшения загружайте отдельно'; return; }
-    if (files.some((f) => f.size > 30e6)) { msg.className = 'msg err'; msg.textContent = 'Файл больше 30 МБ — уменьшите его или снимите короче'; return; }
+    const bad = (t) => { msg.className = 'msg err'; msg.textContent = t; };
+    const files = [...$('cat').files], shots = [...$('shots').files];
+    if (!files.length) return bad('Выберите каталог — PDF или фото страниц');
+    if (chosen.err) return bad(chosen.err);
+    if (!chosen.total) return bad('Каталог ещё читается — подождите пару секунд');
+    if (shots.length > MAXSHOTS) return bad(`Скриншотов можно не больше ${MAXSHOTS}`);
+    if (shots.some((f) => f.size > 30e6 || !/^image\//.test(f.type || ''))) return bad('Скриншоты — только картинки до 30 МБ');
     await ready; btn.disabled = true; msg.className = 'msg';
-    const id = 'item-' + (slug[type] || 'other') + '-' + new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
-    // A piece is saved whole or not at all (Nur, 21 Nov 2026: «make sure it never gets lost or mixed»): every file goes into this piece's
-    // own folder (its unique id); the record lists exactly these files; it is read back before «Сохранено»; on any failure the files
-    // already sent are removed again and the form stays filled, so pressing the button again repeats the whole piece.
-    const att = []; let n = 0; busy = true;
+    const id = 'cat-' + new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
+    // Saved whole or not at all: every page goes into this catalogue's own folder; the record lists exactly these files; it is read
+    // back before «Сохранено ✓»; on any failure what was sent is removed again and the form stays filled, so pressing the button repeats it.
+    const sent = [], pagesOut = [], texts = {}, shotOut = [], docs = []; let cover = '', done = 0;
+    const total = chosen.total + shots.length + 2; busy = true; setBar(0);
+    const upload = async (blob, mime, num) => { const fid = (await call({ op: 'file', piece: id, kind: 'image', mime, num, who: name, data: await b64(blob) })).fileId;
+      if (!fid) throw new Error('no file id'); sent.push(fid); return fid; };
     try {
+      let n = 0; const jobs = [];
+      const run = async (job) => { while (jobs.length >= PAR) await Promise.race(jobs); const p = job().then(() => { jobs.splice(jobs.indexOf(p), 1); setBar(++done / total); }); jobs.push(p); };
       for (const f of files) {
-        msg.textContent = `Загружаю файл ${n + 1} из ${files.length}…`;
-        const mime = (f.type || 'image/jpeg').split(';')[0];
-        const fileId = (await call({ op: 'file', piece: id, kind: 'image', mime, num: ++n, who: name, data: await b64(f) })).fileId;
-        if (!fileId) throw new Error('no file id');
-        att.push({ fileId, mime, size: f.size, name: f.name || `file-${n}`, thumb: await thumb(f) });
+        if (isPdf(f)) {
+          const d = await openPdf(f);
+          for (let k = 1; k <= d.numPages; k++) {
+            const num = ++n; msg.textContent = `Загружаю страницу ${num} из ${chosen.total}…`;
+            const r = await renderPage(d, k); if (num === 1) cover = r.thumb; texts[num] = r.text;
+            await run(async () => { pagesOut.push({ n: num, fileId: await upload(r.blob, 'image/jpeg', num), w: r.w, h: r.h, size: r.blob.size, from: f.name, page: k }); });
+          }
+          d.destroy();
+        } else {
+          const num = ++n; msg.textContent = `Загружаю страницу ${num} из ${chosen.total}…`;
+          if (num === 1) cover = await smallPic(f, 140);
+          const mime = (f.type || 'image/jpeg').split(';')[0];
+          await run(async () => { pagesOut.push({ n: num, fileId: await upload(f, mime, num), mime, size: f.size, from: f.name }); });
+        }
       }
-      msg.textContent = 'Сохраняю описание…';
-      const doc = { id, type, price, description: desc, files: att, count: att.length, same_piece: true, uid, who: name, created: new Date().toISOString() };
-      for (let k = att.length - 1; JSON.stringify(doc).length > 40000 && k >= 0; k--) att[k].thumb = '';   // the record must fit one cell
-      await call({ op: 'set', path: 'submissions/catalog-' + id, data: doc });
+      let s = 0;
+      for (const f of shots) { const num = 1000 + ++s, mime = (f.type || 'image/png').split(';')[0], th = await smallPic(f, 96);
+        msg.textContent = `Загружаю скриншот ${s} из ${shots.length}…`;
+        await run(async () => { shotOut.push({ n: num - 1000, fileId: await upload(f, mime, num), mime, size: f.size, name: f.name, thumb: th }); }); }
+      await Promise.all(jobs);
+      pagesOut.sort((a, b) => a.n - b.n); shotOut.sort((a, b) => a.n - b.n);
+      msg.textContent = 'Сохраняю текст каталога…';
+      const chunks = []; let cur = {}, len = 0;   // the words of every page, in records of at most ~30 000 characters
+      for (const k of Object.keys(texts).map(Number).sort((a, b) => a - b)) { const t = texts[k] || ''; if (len + t.length > 30000 && len) { chunks.push(cur); cur = {}; len = 0; } cur[k] = t.slice(0, 30000); len += t.length; }
+      if (len) chunks.push(cur);
+      for (let k = 0; k < chunks.length; k++) { const path = `submissions/catalogtext-${id}-${k + 1}`; await call({ op: 'set', path, data: { id, part: k + 1, pages: chunks[k] } }); docs.push(path); }
+      setBar(++done / total);
+      const doc = { id, kind: 'catalog', title: $('title').value.trim(), comment: $('comment').value.trim(), cover,
+        sources: files.map((f) => ({ name: f.name, size: f.size, type: f.type || '' })), pages: pagesOut, page_count: pagesOut.length,
+        shots: shotOut, text_parts: chunks.length, uid, who: name, created: new Date().toISOString() };
+      for (let k = shotOut.length - 1; JSON.stringify(doc).length > 40000 && k >= 0; k--) shotOut[k].thumb = '';   // one record = one cell
+      if (JSON.stringify(doc).length > 40000) { doc.cover = ''; }
+      await call({ op: 'set', path: 'submissions/catalog-' + id, data: doc }); docs.push('submissions/catalog-' + id);
       msg.textContent = 'Проверяю, что всё сохранилось…';
-      const back = (await call({ op: 'list' })).docs.find((d) => d.path === 'submissions/catalog-' + id);
-      const ids = back && (back.data.files || []).map((x) => x.fileId).join(',');
-      if (!back || ids !== att.map((x) => x.fileId).join(',')) throw new Error('read-back');
-      busy = false;
-      msg.className = 'msg ok'; msg.textContent = `Сохранено ✓ ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })} — можно добавлять следующее украшение`;
-      form.reset(); document.getElementById('same').checked = false; document.getElementById('thumbs').innerHTML = ''; document.getElementById('fileinfo').textContent = '';
+      const all = (await call({ op: 'list' })).docs, back = all.find((d) => d.path === 'submissions/catalog-' + id);
+      const want = [...pagesOut, ...shotOut].map((x) => x.fileId).join(','), got = back && [...(back.data.pages || []), ...(back.data.shots || [])].map((x) => x.fileId).join(',');
+      const parts = all.filter((d) => d.path.startsWith(`submissions/catalogtext-${id}-`)).length;
+      if (!back || got !== want || parts !== chunks.length || pagesOut.length !== chosen.total) throw new Error('read-back');
+      setBar(1); busy = false;
+      msg.className = 'msg ok'; msg.textContent = `Сохранено ✓ ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })} — ${pages(pagesOut.length)}` + (shotOut.length ? `, скриншотов: ${shotOut.length}` : '') + '. Спасибо!';
+      form.reset(); chosen = { files: [], total: 0, err: '' }; ['catthumbs', 'shotthumbs'].forEach((x) => { $(x).innerHTML = ''; }); ['catinfo', 'shotinfo'].forEach((x) => { $(x).textContent = ''; });
       load();
     } catch (err) {
-      msg.textContent = 'Не сохранилось — убираю то, что успело загрузиться…';
-      for (const a of att) { try { await call({ op: 'deletefile', id: a.fileId }); } catch (e) { /* already gone */ } }
-      try { await call({ op: 'delete', path: 'submissions/catalog-' + id }); } catch (e) { /* the record was never written */ }
-      busy = false;
-      msg.className = 'msg err'; msg.textContent = 'Не сохранилось — ничего не потеряно, всё осталось в форме. Проверьте интернет и нажмите «Сохранить украшение» ещё раз';
+      msg.className = 'msg'; msg.textContent = 'Не сохранилось — убираю то, что успело загрузиться…';
+      for (const fid of sent) { try { await call({ op: 'deletefile', id: fid }); } catch (e) { /* already gone */ } }
+      for (const p of [...docs, `submissions/catalog-${id}`]) { try { await call({ op: 'delete', path: p }); } catch (e) { /* never written */ } }
+      busy = false; $('bar').style.display = 'none';
+      bad('Не сохранилось — ничего не потеряно, всё осталось в форме. Проверьте интернет и нажмите «Отправить каталог» ещё раз');
     }
     btn.disabled = false;
   });
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
   async function load() {
     let docs = [];
-    try { docs = (await call({ op: 'list' })).docs; } catch (e) { document.getElementById('list').innerHTML = '<div class="item">Список не загрузился — обновите страницу</div>'; return; }
+    try { docs = (await call({ op: 'list' })).docs; } catch (e) { $('list').innerHTML = '<div class="item">Список не загрузился — обновите страницу</div>'; return; }
     const st = {}; docs.filter((d) => d.path.startsWith('submissions/catalogstatus-')).forEach((d) => { st[d.data.id] = d.data; });
-    const items = docs.filter((d) => d.path.startsWith('submissions/catalog-item-')).map((d) => d.data).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
-    const pic = (f) => f.thumb && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f.thumb) ? `<img src="${f.thumb}" alt="">` : `<span>${/^video/.test(f.mime) ? '🎬 видео' : '📷 фото'}</span>`;
-    document.getElementById('list').innerHTML = items.length ? items.map((it) => `<div class="item" data-id="${esc(it.id)}"><div class="top"><span><b class="t">${esc(it.type)}</b> · ${esc(it.price)} ₸</span>
-      <span>${esc(it.who)} · ${esc((it.created || '').slice(0, 16).replace('T', ' '))}</span></div>
-      <div class="pics">${(it.files || []).map(pic).join('')}</div>
-      <pre>${esc(it.description)}</pre>
-      <div class="st${st[it.id] && st[it.id].warn ? ' warn' : ''}">${st[it.id] ? esc(st[it.id].text) : 'Сохранено на Google Диске'}</div>
-      ${it.uid === uid ? '<button type="button" class="del">🗑 Удалить</button>' : ''}</div>`).join('') : '<div class="item">Пока ничего не загружено</div>';
-    window.__items = items;
+    const okPic = (u) => u && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u);
+    const cats = docs.filter((d) => d.path.startsWith('submissions/catalog-cat-')).map((d) => d.data).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    $('list').innerHTML = cats.length ? cats.map((c) => `<div class="item" data-id="${esc(c.id)}">${okPic(c.cover) ? `<img class="cover" src="${c.cover}" alt="">` : ''}
+      <div class="top"><span><b class="t">${esc(c.title || (c.sources || []).map((s) => s.name).join(', ') || 'Каталог')}</b></span><span>${esc(c.who)} · ${esc((c.created || '').slice(0, 16).replace('T', ' '))}</span></div>
+      <div>${pages(c.page_count || (c.pages || []).length)}${(c.shots || []).length ? ` · скриншотов: ${c.shots.length}` : ''}</div>
+      ${c.comment ? `<pre>${esc(c.comment)}</pre>` : ''}
+      ${(c.shots || []).some((s) => okPic(s.thumb)) ? `<div class="pics">${c.shots.filter((s) => okPic(s.thumb)).map((s) => `<img src="${s.thumb}" alt="">`).join('')}</div>` : ''}
+      <div class="st${st[c.id] && st[c.id].warn ? ' warn' : ''}">${st[c.id] ? esc(st[c.id].text) : 'Сохранено на Google Диске'}</div>
+      ${c.uid === uid ? '<button type="button" class="del">🗑 Удалить</button>' : ''}</div>`).join('') : '<div class="item">Пока ничего не загружено</div>';
+    const items = docs.filter((d) => d.path.startsWith('submissions/catalog-item-')).map((d) => d.data);   // pieces sent one by one before 10 Dec
+    $('old').innerHTML = items.length ? '<h3>Украшения, загруженные раньше</h3>' + items.map((it) => `<div class="item"><div class="top"><span><b class="t">${esc(it.type)}</b> · ${esc(it.price)} ₸</span><span>${esc(it.who)} · ${esc((it.created || '').slice(0, 16).replace('T', ' '))}</span></div><pre>${esc(it.description)}</pre></div>`).join('') : '';
+    window.__cats = cats; window.__docs = docs;
   }
-  document.getElementById('list').addEventListener('click', async (e) => {   // delete one of your own pieces (photos + record)
+  $('list').addEventListener('click', async (e) => {   // delete one of your own catalogues (pages, screenshots, text, record)
     const b = e.target.closest('.del'); if (!b) return;
-    const box = b.closest('.item'), it = (window.__items || []).find((x) => x.id === box.dataset.id); if (!it) return;
-    if (!confirm(`Удалить украшение «${it.type} · ${it.price} ₸» вместе с его фото и видео?`)) return;
+    const box = b.closest('.item'), c = (window.__cats || []).find((x) => x.id === box.dataset.id); if (!c) return;
+    if (!confirm(`Удалить каталог «${c.title || 'Каталог'}» со всеми страницами и скриншотами?`)) return;
     b.disabled = true; b.textContent = 'Удаляю…';
     try {
-      for (const f of it.files || []) { try { await call({ op: 'deletefile', id: f.fileId }); } catch (err) { /* already gone */ } }
-      await call({ op: 'delete', path: 'submissions/catalog-' + it.id });
+      for (const f of [...(c.pages || []), ...(c.shots || [])]) { try { await call({ op: 'deletefile', id: f.fileId }); } catch (err) { /* already gone */ } }
+      for (const d of (window.__docs || []).filter((x) => x.path.startsWith(`submissions/catalogtext-${c.id}-`))) { try { await call({ op: 'delete', path: d.path }); } catch (err) { /* gone */ } }
+      await call({ op: 'delete', path: 'submissions/catalog-' + c.id });
       load();
     } catch (err) { b.disabled = false; b.textContent = '🗑 Удалить'; alert('Не удалилось — попробуйте ещё раз'); }
   });
