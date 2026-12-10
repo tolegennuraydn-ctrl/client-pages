@@ -104,7 +104,7 @@ window.REVIEW_CLIENT='goldberry';
   <h3>Загруженные каталоги</h3>
   <div id="list"><div class="item">Загружаю список…</div></div>
   <div id="old"></div>
-  <div class="ver">Версия 10.12 01:52 UTC</div>
+  <div class="ver">Версия 10.12 02:13 UTC</div>
 </main>
 <script>
 window.CATALOG_CONFIG = {"url": "https://script.google.com/macros/s/AKfycbyUzqrtHF-O41OPEWDBCD0tivAHQx0eLGtKRWso9kH1TVCG4l80oTvKMBk2AfqdJi73_Q/exec?client=goldberry"};
@@ -116,8 +116,8 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
     let last;
     for (let t = 0; t < 4; t++) {
       try { const r = await fetch(C.url, { method: 'POST', body: JSON.stringify({ ...body, t: window.REVIEW_TOKEN, month: BUCKET }) });
-        const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); return j; }
-      catch (e) { last = e; await new Promise((ok) => setTimeout(ok, 1000 * 2 ** t)); }
+        const j = await r.json(); if (!j.ok) { const x = new Error(j.error || 'error'); if (j.error === 'op') x.final = true; throw x; } return j; }
+      catch (e) { last = e; if (e.final) break; await new Promise((ok) => setTimeout(ok, 1000 * 2 ** t)); }
     }
     throw last;
   }
@@ -220,7 +220,7 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
     const id = 'cat-' + new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
     // Saved whole or not at all: every page goes into this catalogue's own folder; the record lists exactly these files; it is read
     // back before «Сохранено ✓»; on any failure what was sent is removed again and the form stays filled, so pressing the button repeats it.
-    const sent = [], pagesOut = [], texts = {}, shotOut = [], docs = []; let cover = '', done = 0;
+    const sent = [], pagesOut = [], texts = {}, shotOut = [], docs = [], originals = []; let cover = '', done = 0;
     const total = chosen.total + shots.length + 2; busy = true; setBar(0);
     const upload = async (blob, mime, num) => { const fid = (await call({ op: 'file', piece: id, kind: 'image', mime, num, who: name, data: await b64(blob) })).fileId;
       if (!fid) throw new Error('no file id'); sent.push(fid); return fid; };
@@ -249,6 +249,19 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
         await run(async () => { shotOut.push({ n: num - 1000, fileId: await upload(f, mime, num), mime, size: f.size, name: f.name, thumb: th }); }); }
       await Promise.all(jobs);
       pagesOut.sort((a, b) => a.n - b.n); shotOut.sort((a, b) => a.n - b.n);
+      // the PDF file itself, in parts of 8 MB (Nur, 10 Dec 2026: «yes prepare the script so the pdf is kept too»). A storage that
+      // cannot take it yet (answer «op») keeps the pages and words only — the catalogue is still saved.
+      for (const f of files.filter(isPdf)) {
+        let st; try { st = await call({ op: 'bigstart', piece: id, name: f.name, mime: 'application/pdf', size: f.size }); }
+        catch (x) { if (x.final) break; throw x; }
+        let off = 0, fid = '';
+        while (off < f.size) {
+          msg.textContent = `Сохраняю сам файл PDF: ${Math.floor(off / f.size * 100)}%…`;
+          const r = await call({ op: 'bigchunk', upload: st.upload, offset: off, data: await b64(f.slice(off, off + st.part)) });
+          if (r.done) { fid = r.fileId; break; } if (!(r.next > off)) throw new Error('chunk'); off = r.next;
+        }
+        if (!fid) throw new Error('pdf'); sent.push(fid); originals.push({ fileId: fid, name: f.name, size: f.size });
+      }
       msg.textContent = 'Сохраняю текст каталога…';
       const chunks = []; let cur = {}, len = 0;   // the words of every page, in records of at most ~30 000 characters
       for (const k of Object.keys(texts).map(Number).sort((a, b) => a - b)) { const t = texts[k] || ''; if (len + t.length > 30000 && len) { chunks.push(cur); cur = {}; len = 0; } cur[k] = t.slice(0, 30000); len += t.length; }
@@ -256,14 +269,14 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
       for (let k = 0; k < chunks.length; k++) { const path = `submissions/catalogtext-${id}-${k + 1}`; await call({ op: 'set', path, data: { id, part: k + 1, pages: chunks[k] } }); docs.push(path); }
       setBar(++done / total);
       const doc = { id, kind: 'catalog', title: $('title').value.trim(), comment: $('comment').value.trim(), cover,
-        sources: files.map((f) => ({ name: f.name, size: f.size, type: f.type || '' })), pages: pagesOut, page_count: pagesOut.length,
+        sources: files.map((f) => ({ name: f.name, size: f.size, type: f.type || '' })), pages: pagesOut, page_count: pagesOut.length, originals,
         shots: shotOut, text_parts: chunks.length, uid, who: name, created: new Date().toISOString() };
       for (let k = shotOut.length - 1; JSON.stringify(doc).length > 40000 && k >= 0; k--) shotOut[k].thumb = '';   // one record = one cell
       if (JSON.stringify(doc).length > 40000) { doc.cover = ''; }
       await call({ op: 'set', path: 'submissions/catalog-' + id, data: doc }); docs.push('submissions/catalog-' + id);
       msg.textContent = 'Проверяю, что всё сохранилось…';
       const all = (await call({ op: 'list' })).docs, back = all.find((d) => d.path === 'submissions/catalog-' + id);
-      const want = [...pagesOut, ...shotOut].map((x) => x.fileId).join(','), got = back && [...(back.data.pages || []), ...(back.data.shots || [])].map((x) => x.fileId).join(',');
+      const want = [...pagesOut, ...shotOut, ...originals].map((x) => x.fileId).join(','), got = back && [...(back.data.pages || []), ...(back.data.shots || []), ...(back.data.originals || [])].map((x) => x.fileId).join(',');
       const parts = all.filter((d) => d.path.startsWith(`submissions/catalogtext-${id}-`)).length;
       if (!back || got !== want || parts !== chunks.length || pagesOut.length !== chosen.total) throw new Error('read-back');
       setBar(1); busy = false;
@@ -288,7 +301,7 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
     const cats = docs.filter((d) => d.path.startsWith('submissions/catalog-cat-')).map((d) => d.data).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
     $('list').innerHTML = cats.length ? cats.map((c) => `<div class="item" data-id="${esc(c.id)}">${okPic(c.cover) ? `<img class="cover" src="${c.cover}" alt="">` : ''}
       <div class="top"><span><b class="t">${esc(c.title || (c.sources || []).map((s) => s.name).join(', ') || 'Каталог')}</b></span><span>${esc(c.who)} · ${esc((c.created || '').slice(0, 16).replace('T', ' '))}</span></div>
-      <div>${pages(c.page_count || (c.pages || []).length)}${(c.shots || []).length ? ` · скриншотов: ${c.shots.length}` : ''}</div>
+      <div>${pages(c.page_count || (c.pages || []).length)}${(c.originals || []).length ? ' · файл PDF сохранён' : ''}${(c.shots || []).length ? ` · скриншотов: ${c.shots.length}` : ''}</div>
       ${c.comment ? `<pre>${esc(c.comment)}</pre>` : ''}
       ${(c.shots || []).some((s) => okPic(s.thumb)) ? `<div class="pics">${c.shots.filter((s) => okPic(s.thumb)).map((s) => `<img src="${s.thumb}" alt="">`).join('')}</div>` : ''}
       <div class="st${st[c.id] && st[c.id].warn ? ' warn' : ''}">${st[c.id] ? esc(st[c.id].text) : 'Сохранено на Google Диске'}</div>
@@ -303,7 +316,7 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
     if (!confirm(`Удалить каталог «${c.title || 'Каталог'}» со всеми страницами и скриншотами?`)) return;
     b.disabled = true; b.textContent = 'Удаляю…';
     try {
-      for (const f of [...(c.pages || []), ...(c.shots || [])]) { try { await call({ op: 'deletefile', id: f.fileId }); } catch (err) { /* already gone */ } }
+      for (const f of [...(c.pages || []), ...(c.shots || []), ...(c.originals || [])]) { try { await call({ op: 'deletefile', id: f.fileId }); } catch (err) { /* already gone */ } }
       for (const d of (window.__docs || []).filter((x) => x.path.startsWith(`submissions/catalogtext-${c.id}-`))) { try { await call({ op: 'delete', path: d.path }); } catch (err) { /* gone */ } }
       await call({ op: 'delete', path: 'submissions/catalog-' + c.id });
       load();
