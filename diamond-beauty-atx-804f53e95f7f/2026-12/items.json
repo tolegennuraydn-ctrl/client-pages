@@ -115,6 +115,86 @@
    "when_tz": "Austin"
   },
   {
+   "id": "DB-202612-06",
+   "audio_note": "🔊 Музыка и звук уже в видео",
+   "group": "Декабрь — контент-план",
+   "title": "Holiday sets on a cozy knit cuff",
+   "item": "6",
+   "when": "2026-12-06 12:00",
+   "segment": "clients choosing a holiday / new-year design",
+   "files": [
+    {
+     "type": "image",
+     "src": "media/DB-202612-06-slide1.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06-slide2.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06-slide3.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06-slide4.jpg"
+    }
+   ],
+   "caption": "Candy-cane swirls, red bows, dots and green chrome French, each on one cozy knit cuff. Which holiday set is yours?\n\nChrome is a $20 add-on, French is $25 and nail art starts at $3 per nail, all booked with a full manicure.\n\nBook: Signature Russian Manicure + your add-on. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#christmasnails #holidaynails #rednails #glitternails #austinnails",
+   "when_tz": "Austin",
+   "format": null
+  },
+  {
+   "id": "DB-202612-06b",
+   "audio_note": "🔊 Музыка и звук уже в видео",
+   "group": "Декабрь — контент-план",
+   "title": "Trending nail art right now",
+   "item": "6b",
+   "when": "2026-12-06 12:00",
+   "segment": "clients choosing a holiday / new-year design",
+   "files": [
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide1.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide2.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide3.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide4.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide5.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide6.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide7.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide8.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/DB-202612-06b-slide9.jpg"
+    }
+   ],
+   "caption": "Find your favorite trend here, save this post and bring it to your next visit. Which one would you wear?\n\nChrome and Glass Cat-Eye are $20 add-ons and nail art starts at $3 per nail, all booked with a full manicure.\n\nBook: Signature Russian Manicure + your add-on. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#nailtrends #chromenails #cateyenails #nailinspo #austinnails",
+   "when_tz": "Austin",
+   "format": null
+  },
+  {
    "id": "DB-202612-07",
    "audio_note": "",
    "group": "Декабрь — контент-план",
@@ -334,6 +414,44 @@
    ],
    "caption": "How a glass cat-eye is made, shown in ruby velvet: the cat-eye gel goes on, the magnet comes in close, and a soft band of light gathers. Tilt your hand and it moves with you. The part that makes it glow: the magnet is held close and still, never touching, then the nail goes straight under the lamp. Glass Cat-Eye is a $20 add-on with a full manicure at our North Austin salon.\n\nBook: Signature Russian Manicure + Glass Cat-Eye add-on. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#cateyenails #nailtutorial #austinnails #northaustin #atx",
    "when_tz": "Austin"
+  },
+  {
+   "id": "DB-202612-18",
+   "audio_note": "🔊 Музыка и звук уже в видео",
+   "group": "Декабрь — контент-план",
+   "title": "French on different shapes",
+   "item": "18",
+   "when": "2026-12-20 12:00",
+   "segment": "clients choosing a French",
+   "files": [
+    {
+     "type": "image",
+     "src": "media/DB-202612-18-slide1.jpg"
+    },
+    {
+     "type": "video",
+     "src": "media/DB-202612-18-slide2.mp4",
+     "poster": "media/DB-202612-18-slide2-poster.jpg"
+    },
+    {
+     "type": "video",
+     "src": "media/DB-202612-18-slide3.mp4",
+     "poster": "media/DB-202612-18-slide3-poster.jpg"
+    },
+    {
+     "type": "video",
+     "src": "media/DB-202612-18-slide4.mp4",
+     "poster": "media/DB-202612-18-slide4-poster.jpg"
+    },
+    {
+     "type": "video",
+     "src": "media/DB-202612-18-slide5.mp4",
+     "poster": "media/DB-202612-18-slide5-poster.jpg"
+    }
+   ],
+   "caption": "Which shape do you like your French on most? Swipe to see French on different shapes: square, squoval, round and oval. French is a $25 add-on, booked with a full manicure.\n\nBook: Signature Russian Manicure + French add-on. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#frenchnails #frenchmanicure #nailshapes #austinnails #northaustin",
+   "when_tz": "Austin",
+   "format": null
   },
   {
    "id": "DB-202612-19",
