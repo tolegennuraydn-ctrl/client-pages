@@ -79,7 +79,7 @@
    "id": "DB-202612-04",
    "audio_note": "",
    "group": "Декабрь — контент-план",
-   "title": "New Year nails, up close",
+   "title": "Gold foil and swirl, up close",
    "item": "4",
    "when": "2026-12-04 12:00",
    "segment": "clients looking for a design to save",
@@ -90,9 +90,9 @@
      "poster": "media/DB-202612-04-poster.jpg"
     }
    ],
-   "caption": "One nail, every detail: hand-painted gold firework bursts with tiny dots and a touch of glitter on a sheer champagne nude. Save it for your New Year's appointment and show it to your nail tech. Nail art is an add-on (Advanced Nail Art, from $3 per nail) booked with a full manicure.\n\nBook: Signature Russian Manicure + Advanced Nail Art. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#newyearnails #nailart #fireworknails #austinnails #northaustin",
+   "caption": "One nail, every detail: milky pink, a soft white marble swirl and gold foil. Save it and show it at your appointment. Nail art is an add-on (Advanced Nail Art, from $3 per nail) booked with a full manicure.\n\nBook: Signature Russian Manicure + Advanced Nail Art. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#nailart #marblenails #goldfoilnails #austinnails #northaustin",
    "when_tz": "Austin",
-   "format": "reel"
+   "format": null
   },
   {
    "id": "DB-202612-05",
@@ -235,6 +235,25 @@
    "caption": "Same cat-eye, three effects: just change the magnet. A cylinder magnet gives a soft, even velvet glow; a rectangle magnet the classic diagonal cat-eye streak; a round magnet one curved highlight that looks three-dimensional. Which one would you try next? Glass Cat-Eye is a $20 add-on, booked with a full manicure.\n\nBook: Signature Russian Manicure + Glass Cat-Eye add-on. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#cateyenails #magneticnails #velvetnails #austinnails #northaustin",
    "when_tz": "Austin",
    "format": "image"
+  },
+  {
+   "id": "DB-202612-12",
+   "audio_note": "",
+   "group": "Декабрь — контент-план",
+   "title": "From bare nails to a Christmas set 🎄🎁✨❤️🎀",
+   "item": "12",
+   "when": "2026-12-13 12:00",
+   "segment": "clients planning Christmas nails",
+   "files": [
+    {
+     "type": "video",
+     "src": "media/DB-202612-12.mp4",
+     "poster": "media/DB-202612-12-poster.jpg"
+    }
+   ],
+   "caption": "From bare nails to a Christmas set in one cut: deep burgundy, champagne cat-eye and tiny hand-painted bows. Save it for your holiday appointment. Glass Cat-Eye is a $20 add-on and nail art starts at $3 per nail, both booked with a full manicure.\n\nBook: Signature Russian Manicure + Glass Cat-Eye + Advanced Nail Art. Book online, link in bio.\n📍 North Austin · 13284 Pond Springs Rd, Suite 504, Austin, TX 78729\n\n#christmasnails #cateyenails #bownails #austinnails #northaustin",
+   "when_tz": "Austin",
+   "format": null
   },
   {
    "id": "DB-202612-13",
