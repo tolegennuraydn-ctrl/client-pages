@@ -1293,8 +1293,8 @@
    "due_utc": "2026-12-06T17:00:00Z",
    "channel_id": "6afbeac8ece6dfde5ff264ac",
    "caption": "What still works in China without your phone? If everything's on your phone, that's one weak spot: one dead battery, and you can't show where you're staying. So keep paper backups. First, a printed hotel card (hotel name, address and phone in Chinese). Second, your travel papers together in one folder.\n\nWe're LetsChina. We help first-timers get ready for China: getletschina.com (link in bio). Save this for your winter trip.\n#chinatravel #firsttimeinchina #wintertravel #chinatips #travelchecklist",
-   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-11-24/2026-12-trial1-01.mp4",
-   "ai": true
+   "ai": true,
+   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-11-24/2026-12-trial1-01.mp4"
   },
   {
    "id": "2026-12-trial1-02",
@@ -1304,8 +1304,8 @@
    "due_utc": "2026-12-07T17:00:00Z",
    "channel_id": "6afbeac8ece6dfde5ff264ac",
    "caption": "You're out in China. Your screen goes black. If everything's on your phone, that's one weak spot: one dead battery, and you can't show where you're staying. So keep paper backups. First, a printed hotel card (hotel name, address and phone in Chinese). Second, your travel papers together in one folder.\n\nWe're LetsChina. We help first-timers get ready for China: getletschina.com (link in bio). Save this for your winter trip.\n#chinatravel #firsttimeinchina #wintertravel #chinatips #travelchecklist",
-   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-11-24/2026-12-trial1-02.mp4",
-   "ai": true
+   "ai": true,
+   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-11-24/2026-12-trial1-02.mp4"
   },
   {
    "id": "2026-12-trial1-03",
@@ -1315,7 +1315,29 @@
    "due_utc": "2026-12-08T17:00:00Z",
    "channel_id": "6afbeac8ece6dfde5ff264ac",
    "caption": "China trip mistake: everything lives on your phone. If everything's on your phone, that's one weak spot: one dead battery, and you can't show where you're staying. So keep paper backups. First, a printed hotel card (hotel name, address and phone in Chinese). Second, your travel papers together in one folder.\n\nWe're LetsChina. We help first-timers get ready for China: getletschina.com (link in bio). Save this for your winter trip.\n#chinatravel #firsttimeinchina #wintertravel #chinatips #travelchecklist",
-   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-11-24/2026-12-trial1-03.mp4",
+   "ai": true,
+   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-11-24/2026-12-trial1-03.mp4"
+  },
+  {
+   "id": "2026-12-17-k",
+   "platform": "tiktok",
+   "status": "planned",
+   "buffer_id": null,
+   "due_utc": "2026-12-17T17:00:00Z",
+   "channel_id": "6afbeb0fece6dfde5ff26625",
+   "caption": "The China taxi mistake: showing the driver your hotel's English name.\n\nThe driver can't read it. Show your China hotel address in Chinese, taken from the hotel itself, not a guess. Keep a copy on paper and on your phone.\n\nWhat else is missing? Take the free 5-question check at getletschina.com, no sign-up.\n#chinatravel #firsttimeinchina #chinatips",
+   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-12-17/2026-12-17-k.mp4",
+   "ai": true
+  },
+  {
+   "id": "2026-12-17-k",
+   "platform": "instagram",
+   "status": "planned",
+   "buffer_id": null,
+   "due_utc": "2026-12-17T17:00:00Z",
+   "channel_id": "6afbeac8ece6dfde5ff264ac",
+   "caption": "The China taxi mistake: showing the driver your hotel's English name.\n\nThe driver can't read it. Show your China hotel address in Chinese, taken from the hotel itself, not a guess. Keep a copy on paper and on your phone.\n\nWhat else is missing? Take the free 5-question check at getletschina.com, no sign-up.\n#chinatravel #firsttimeinchina #chinatips",
+   "video_url": "https://tolegennuraydn-ctrl.github.io/client-pages/letschina-c84c4d57d714/posting/2026-12-17/2026-12-17-k.mp4",
    "ai": true
   }
  ]
